@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<div class="admin-heading"><div><p class="eyebrow">PRIVATE AREA</p><h1>Admin dashboard</h1></div><a href="{{ url_for('admin_logout') }}">Log out</a></div>
+<section class="panel">
+  <h2>Photo library</h2>
+  {% if photos %}
+  <div class="admin-grid">
+    {% for photo in photos %}
+    <article class="admin-photo">
+      {% if photo.status == 'approved' %}
+        <img src="{{ url_for('uploaded_file', filename=photo.filename) }}" alt="Uploaded photo">
+      {% else %}
+        <div class="removed-placeholder">Photo removed</div>
+      {% endif %}
+      <div class="photo-meta"><strong>{{ photo.visitor.name }}</strong><small>{{ photo.original_filename }} · {{ photo.status }}</small></div>
+      {% if photo.status == 'approved' %}
+      <form method="post" action="{{ url_for('remove_photo', photo_id=photo.photo_id) }}" onsubmit="return confirm('Remove this photo from the slideshow?')">
+        <button class="button danger" type="submit">Remove photo</button>
+      </form>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="muted">No photos have been uploaded yet.</p>{% endif %}
+</section>
+<section class="panel">
+  <h2>Photo removal requests</h2>
+  {% for item in removal_requests %}
+    <div class="request-row">
+      <div><strong>{{ item.email }}</strong><small>Requested {{ item.created_at }}</small></div>
+      <form method="post" action="{{ url_for('approve_removal', request_id=item.request_id) }}">
+        <button class="button danger" type="submit">Remove visitor's photos</button>
+      </form>
+    </div>
+  {% else %}<p class="muted">No pending requests.</p>{% endfor %}
+</section>
+{% endblock %}

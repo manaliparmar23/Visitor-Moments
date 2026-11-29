@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Visitor slideshow{% endblock %}
+{% block head %}<meta name="slideshow-duration" content="{{ duration }}">{% endblock %}
+{% block content %}
+<section class="tv-shell">
+  <div class="tv-top"><span>♡ VISITOR MOMENTS</span><a href="{{ url_for('home') }}">Add your photos</a></div>
+  <div id="slide-stage" class="slide-stage">
+    <div class="empty-state"><div class="heart">♡</div><h1>Welcome!</h1><p>Our visitor memories will appear here.</p></div>
+  </div>
+  <div class="tv-bottom"><span id="slide-caption">Waiting for photos</span><span id="slide-counter"></span></div>
+</section>
+<script src="{{ url_for('static', filename='js/slideshow.js') }}"></script>
+{% endblock %}

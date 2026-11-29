@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Share your photos | Visitor Moments{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">A little gallery of happy memories</p>
+  <h1>Share a moment.<br><span>Make it memorable.</span></h1>
+  <p class="intro">Upload your photos and watch them appear on our visitor slideshow.</p>
+</section>
+<section class="panel upload-panel">
+  <h2>Upload your photos</h2>
+  <p class="muted">Returning visitors can use the same email address to add more photos.</p>
+  <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+    <label for="name">Your name</label>
+    <input id="name" name="name" type="text" maxlength="120" placeholder="Enter your name" required>
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" maxlength="255" placeholder="you@example.com" required>
+    <label for="photos">Choose photos</label>
+    <input id="photos" name="photos" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple required>
+    <small>JPG, JPEG, PNG or WEBP · Up to {{ max_photos }} photos · Maximum 10 MB each</small>
+    <div id="file-preview" class="preview-list"></div>
+    <label class="consent">
+      <input type="checkbox" name="consent" value="yes" required>
+      <span>I agree that these photos may be displayed publicly in the visitor slideshow. I have permission to share any identifiable people shown.</span>
+    </label>
+    <button class="button" type="submit">Upload my photos</button>
+  </form>
+</section>
+<section class="panel remove-panel">
+  <h2>Want your photos removed?</h2>
+  <p class="muted">Submit the email address used for your upload. An administrator will review the request.</p>
+  <form action="{{ url_for('remove_request') }}" method="post" class="inline-form">
+    <input type="email" name="email" placeholder="Your upload email" required>
+    <button class="button secondary" type="submit">Request removal</button>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}
